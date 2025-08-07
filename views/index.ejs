@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My EJS Page</title>
+    <link rel="stylesheet" type="text/css" href="styles/styles.css">
+</head>
+
+<body>
+    <% if(locals.ok) { let str=current.is_day===1 ? "day" : "night" ; %>
+        <div id="weather-container" class="weather-container main-box-<%= str %>">
+            <div class="centered">
+                <% if (city !=="unknown" ) { %>
+                    <h1>Weather in <%= city %>
+                    </h1>
+                    <% } else { %>
+                        <h1>Weather Information</h1>
+                        <% } %>
+            </div>
+
+            <div class="current-weather">
+                <div class="sub-title">
+                    <%= current.time%>
+                </div>
+                <div class="current-weather-container sub-box-<%= str %>">
+                    <div class="current-weather-temperature">
+                        <div class="temperature">
+                            <%= current.temperature_2m %>
+                        </div>
+                        <div class="current-weather-icon">
+                            <img src="images/icons/<%= current.image_big%>.png" alt="Weather Icon">
+                        </div>
+                    </div>
+
+                    <div class="current-weather-info">
+                        <p>Weather: <%= current.weather_code_description %></p>
+                        <p>Feels Like: <%= current.apparent_temperature %></p>
+                        <p>Wind Speed: <%= current.wind_speed_10m %></p>
+                        <p>Precipitation: <%= current.precipitation %></p>
+                        <p>Sunrise: <%= current.sunrise %></p>
+                        <p>Sunset: <%= current.sunset %></p>
+                    </div>
+                </div>          
+            </div>
+
+            <div class="hourly-forecast">
+                <div class="sub-title">Hourly Forecast</div>
+                <div class="hourly-box sub-box-<%= str %>">
+                    <% hourly.forEach((item) => { %>
+                        <div class="hourly-item">
+                            <div class="hourly-time">
+                                <%= item.hour %>
+                            </div>
+                            <div class="hourly-icon">
+                                <img src="images/icons/<%= item.image %>.png" alt="Weather Icon">
+                            </div>
+                            <div class="hourly-temperature">
+                                <%= item.temperature_2m %>
+                            </div>
+                        </div>
+                       
+                    <% }); %>    
+
+                </div>
+                
+            </div>
+            <div class="daily-forecast">
+                <div class="sub-title">Daily Forecast</div>
+                <% daily.forEach((item) => { %>
+                    <div class="daily-item sub-box-<%= str %>">
+                        <div class="daily-date">
+                            <%= item.timeDescription %>
+                        </div>
+                        <div class="daily-icon">
+                            <img src="images/icons/<%= item.image %>.png" alt="Weather Icon">
+                        </div>
+                        <div class="daily-temperature-min-max">
+                            <%= item.temperature_2m_max %>/<%= item.temperature_2m_min %>
+                        </div>
+                        
+                    </div>    
+                <% })%>    
+            </div>
+            <footer class="centered">
+                <p>Weather data provided by OpenWeatherMap</p>
+                <p>Developed by Emese</p>
+                <p>&copy; 2025 Weather Page</p>
+            </footer>
+
+        </div>
+
+        <% } else if(locals.error) { %>
+            <div class="message">
+                <p>
+                    <%= error %>
+                </p>
+            </div>
+            <% } else {%>
+                <div id="loading">
+                    <div class="spinner"></div>
+                    <p style="margin-left: 15px;">Getting your location...</p>
+                </div>
+                <script src="scripts/script.js"></script>              
+                <% } %>
+</body>
+</html>
